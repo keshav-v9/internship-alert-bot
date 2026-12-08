@@ -203,6 +203,492 @@ sources:
     url: "https://researchpark.illinois.edu/wp-admin/admin-ajax.php"
     board_url: "https://researchpark.illinois.edu/work-here/careers/"
 
+
+  # ===== Added Dec 2026 =====
+  # --- Greenhouse ---
+  - type: greenhouse
+    name: "Samsung Research America"
+    url: "https://boards-api.greenhouse.io/v1/boards/samsungresearchamerica/jobs"
+    board_url: "https://job-boards.greenhouse.io/samsungresearchamerica"
+
+  - type: greenhouse
+    name: "Samsung Semiconductor"
+    url: "https://boards-api.greenhouse.io/v1/boards/samsungsemiconductor/jobs"
+    board_url: "https://job-boards.greenhouse.io/samsungsemiconductor"
+
+  - type: greenhouse
+    name: "Sony Interactive Entertainment"
+    url: "https://boards-api.greenhouse.io/v1/boards/sonyinteractiveentertainmentglobal/jobs"
+    board_url: "https://job-boards.greenhouse.io/sonyinteractiveentertainmentglobal"
+
+  - type: greenhouse
+    name: "HP"
+    url: "https://boards-api.greenhouse.io/v1/boards/hp/jobs"
+    board_url: "https://job-boards.greenhouse.io/hp"
+
+  - type: greenhouse
+    name: "Twilio"
+    url: "https://boards-api.greenhouse.io/v1/boards/twilio/jobs"
+    board_url: "https://job-boards.greenhouse.io/twilio"
+
+  - type: greenhouse
+    name: "Dropbox"
+    url: "https://boards-api.greenhouse.io/v1/boards/dropbox/jobs"
+    board_url: "https://job-boards.greenhouse.io/dropbox"
+
+  - type: greenhouse
+    name: "Box"
+    url: "https://boards-api.greenhouse.io/v1/boards/boxinc/jobs"
+    board_url: "https://job-boards.greenhouse.io/boxinc"
+
+  - type: greenhouse
+    name: "Okta"
+    url: "https://boards-api.greenhouse.io/v1/boards/okta/jobs"
+    board_url: "https://job-boards.greenhouse.io/okta"
+
+  - type: greenhouse
+    name: "Zscaler"
+    url: "https://boards-api.greenhouse.io/v1/boards/zscaler/jobs"
+    board_url: "https://job-boards.greenhouse.io/zscaler"
+
+  - type: greenhouse
+    name: "Squarespace"
+    url: "https://boards-api.greenhouse.io/v1/boards/squarespace/jobs"
+    board_url: "https://job-boards.greenhouse.io/squarespace"
+
+  - type: greenhouse
+    name: "HubSpot"
+    url: "https://boards-api.greenhouse.io/v1/boards/hubspotjobs/jobs"
+    board_url: "https://job-boards.greenhouse.io/hubspotjobs"
+
+  - type: greenhouse
+    name: "Elastic"
+    url: "https://boards-api.greenhouse.io/v1/boards/elastic/jobs"
+    board_url: "https://job-boards.greenhouse.io/elastic"
+
+  - type: greenhouse
+    name: "GitLab"
+    url: "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs"
+    board_url: "https://job-boards.greenhouse.io/gitlab"
+
+  - type: greenhouse
+    name: "Figma"
+    url: "https://boards-api.greenhouse.io/v1/boards/figma/jobs"
+    board_url: "https://job-boards.greenhouse.io/figma"
+
+  - type: greenhouse
+    name: "Jane Street"
+    url: "https://boards-api.greenhouse.io/v1/boards/janestreet/jobs"
+    board_url: "https://job-boards.greenhouse.io/janestreet"
+
+  - type: greenhouse
+    name: "Hudson River Trading"
+    url: "https://boards-api.greenhouse.io/v1/boards/wehrtyou/jobs"
+    board_url: "https://job-boards.greenhouse.io/wehrtyou"
+
+  - type: greenhouse
+    name: "Jump Trading"
+    url: "https://boards-api.greenhouse.io/v1/boards/jumptrading/jobs"
+    board_url: "https://job-boards.greenhouse.io/jumptrading"
+
+  - type: greenhouse
+    name: "Optiver"
+    url: "https://boards-api.greenhouse.io/v1/boards/optiverus/jobs"
+    board_url: "https://job-boards.greenhouse.io/optiverus"
+
+  - type: greenhouse
+    name: "IMC"
+    url: "https://boards-api.greenhouse.io/v1/boards/imc/jobs"
+    board_url: "https://job-boards.greenhouse.io/imc"
+
+  - type: greenhouse
+    name: "DRW"
+    url: "https://boards-api.greenhouse.io/v1/boards/drweng/jobs"
+    board_url: "https://job-boards.greenhouse.io/drweng"
+
+  - type: greenhouse
+    name: "Five Rings"
+    url: "https://boards-api.greenhouse.io/v1/boards/fiveringsllc/jobs"
+    board_url: "https://job-boards.greenhouse.io/fiveringsllc"
+
+  - type: greenhouse
+    name: "Tower Research Capital"
+    url: "https://boards-api.greenhouse.io/v1/boards/towerresearchcapital/jobs"
+    board_url: "https://job-boards.greenhouse.io/towerresearchcapital"
+
+  - type: greenhouse
+    name: "Virtu"
+    url: "https://boards-api.greenhouse.io/v1/boards/virtu/jobs"
+    board_url: "https://job-boards.greenhouse.io/virtu"
+
+  - type: greenhouse
+    name: "XTX Markets"
+    url: "https://boards-api.greenhouse.io/v1/boards/xtxmarketstechnologies/jobs"
+    board_url: "https://job-boards.greenhouse.io/xtxmarketstechnologies"
+
+  - type: greenhouse
+    name: "Point72"
+    url: "https://boards-api.greenhouse.io/v1/boards/point72/jobs"
+    board_url: "https://job-boards.greenhouse.io/point72"
+
+  - type: greenhouse
+    name: "AQR"
+    url: "https://boards-api.greenhouse.io/v1/boards/aqr/jobs"
+    board_url: "https://job-boards.greenhouse.io/aqr"
+
+  - type: greenhouse
+    name: "Akuna Capital"
+    url: "https://boards-api.greenhouse.io/v1/boards/akunacapital/jobs"
+    board_url: "https://job-boards.greenhouse.io/akunacapital"
+
+  - type: greenhouse
+    name: "Chicago Trading Company"
+    url: "https://boards-api.greenhouse.io/v1/boards/chicagotrading/jobs"
+    board_url: "https://job-boards.greenhouse.io/chicagotrading"
+
+  - type: greenhouse
+    name: "Geneva Trading"
+    url: "https://boards-api.greenhouse.io/v1/boards/genevatrading/jobs"
+    board_url: "https://job-boards.greenhouse.io/genevatrading"
+
+  - type: greenhouse
+    name: "Flow Traders"
+    url: "https://boards-api.greenhouse.io/v1/boards/flowtraders/jobs"
+    board_url: "https://job-boards.greenhouse.io/flowtraders"
+
+  - type: greenhouse
+    name: "Squarepoint"
+    url: "https://boards-api.greenhouse.io/v1/boards/squarepointcapital/jobs"
+    board_url: "https://job-boards.greenhouse.io/squarepointcapital"
+
+  - type: greenhouse
+    name: "Man Group"
+    url: "https://boards-api.greenhouse.io/v1/boards/mangroup/jobs"
+    board_url: "https://job-boards.greenhouse.io/mangroup"
+
+  - type: greenhouse
+    name: "Garda"
+    url: "https://boards-api.greenhouse.io/v1/boards/gardacp/jobs"
+    board_url: "https://job-boards.greenhouse.io/gardacp"
+
+  - type: greenhouse
+    name: "Headlands"
+    url: "https://boards-api.greenhouse.io/v1/boards/headlandstechnologiesllc/jobs"
+    board_url: "https://job-boards.greenhouse.io/headlandstechnologiesllc"
+
+  - type: greenhouse
+    name: "Bridgewater"
+    url: "https://boards-api.greenhouse.io/v1/boards/bridgewater89/jobs"
+    board_url: "https://job-boards.greenhouse.io/bridgewater89"
+
+  - type: greenhouse
+    name: "Brex"
+    url: "https://boards-api.greenhouse.io/v1/boards/brex/jobs"
+    board_url: "https://job-boards.greenhouse.io/brex"
+
+  - type: greenhouse
+    name: "Block (Square/Cash App)"
+    url: "https://boards-api.greenhouse.io/v1/boards/block/jobs"
+    board_url: "https://job-boards.greenhouse.io/block"
+
+  - type: greenhouse
+    name: "Affirm"
+    url: "https://boards-api.greenhouse.io/v1/boards/affirm/jobs"
+    board_url: "https://job-boards.greenhouse.io/affirm"
+
+  - type: greenhouse
+    name: "Chime"
+    url: "https://boards-api.greenhouse.io/v1/boards/chime/jobs"
+    board_url: "https://job-boards.greenhouse.io/chime"
+
+  - type: greenhouse
+    name: "SoFi"
+    url: "https://boards-api.greenhouse.io/v1/boards/sofi/jobs"
+    board_url: "https://job-boards.greenhouse.io/sofi"
+
+  - type: greenhouse
+    name: "Toast"
+    url: "https://boards-api.greenhouse.io/v1/boards/toast/jobs"
+    board_url: "https://job-boards.greenhouse.io/toast"
+
+  - type: greenhouse
+    name: "Betterment"
+    url: "https://boards-api.greenhouse.io/v1/boards/betterment/jobs"
+    board_url: "https://job-boards.greenhouse.io/betterment"
+
+  - type: greenhouse
+    name: "Mercury"
+    url: "https://boards-api.greenhouse.io/v1/boards/mercury/jobs"
+    board_url: "https://job-boards.greenhouse.io/mercury"
+
+  # --- Lever ---
+  - type: lever
+    name: "Belvedere Trading"
+    url: "https://api.lever.co/v0/postings/belvederetrading?mode=json"
+    board_url: "https://jobs.lever.co/belvederetrading"
+
+  - type: lever
+    name: "Wealthfront"
+    url: "https://api.lever.co/v0/postings/wealthfront?mode=json"
+    board_url: "https://jobs.lever.co/wealthfront"
+
+  # --- Ashby ---
+  - type: ashby
+    name: "Notion"
+    url: "https://api.ashbyhq.com/posting-api/job-board/notion"
+    board_url: "https://jobs.ashbyhq.com/notion"
+
+  - type: ashby
+    name: "Plaid"
+    url: "https://api.ashbyhq.com/posting-api/job-board/plaid"
+    board_url: "https://jobs.ashbyhq.com/plaid"
+
+  - type: ashby
+    name: "Ramp"
+    url: "https://api.ashbyhq.com/posting-api/job-board/ramp"
+    board_url: "https://jobs.ashbyhq.com/ramp"
+
+  - type: ashby
+    name: "Kalshi"
+    url: "https://api.ashbyhq.com/posting-api/job-board/kalshi"
+    board_url: "https://jobs.ashbyhq.com/kalshi"
+
+  - type: ashby
+    name: "Polymarket"
+    url: "https://api.ashbyhq.com/posting-api/job-board/polymarket"
+    board_url: "https://jobs.ashbyhq.com/polymarket"
+
+  - type: ashby
+    name: "Old Mission"
+    url: "https://api.ashbyhq.com/posting-api/job-board/old-mission-capital"
+    board_url: "https://jobs.ashbyhq.com/old-mission-capital"
+
+  # --- Workday ---
+  - type: workday
+    name: "Salesforce"
+    url: "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/jobs"
+    search_text: "intern"
+    board_url: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
+
+  - type: workday
+    name: "Intel"
+    url: "https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs"
+    search_text: "intern"
+    board_url: "https://intel.wd1.myworkdayjobs.com/External"
+
+  - type: workday
+    name: "Broadcom (incl. VMware)"
+    url: "https://broadcom.wd1.myworkdayjobs.com/wday/cxs/broadcom/External_Career/jobs"
+    search_text: "intern"
+    board_url: "https://broadcom.wd1.myworkdayjobs.com/External_Career"
+
+  - type: workday
+    name: "Micron"
+    url: "https://micron.wd1.myworkdayjobs.com/wday/cxs/micron/External/jobs"
+    search_text: "intern"
+    board_url: "https://micron.wd1.myworkdayjobs.com/External"
+
+  - type: workday
+    name: "Autodesk"
+    url: "https://autodesk.wd1.myworkdayjobs.com/wday/cxs/autodesk/Ext/jobs"
+    search_text: "intern"
+    board_url: "https://autodesk.wd1.myworkdayjobs.com/Ext"
+
+  - type: workday
+    name: "Sony"
+    url: "https://sonyglobal.wd1.myworkdayjobs.com/wday/cxs/sonyglobal/SonyGlobalCareers/jobs"
+    search_text: "intern"
+    board_url: "https://sonyglobal.wd1.myworkdayjobs.com/SonyGlobalCareers"
+
+  - type: workday
+    name: "HPE"
+    url: "https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/ACJobSite/jobs"
+    search_text: "intern"
+    board_url: "https://hpe.wd5.myworkdayjobs.com/ACJobSite"
+
+  - type: workday
+    name: "Workday"
+    url: "https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/jobs"
+    search_text: "intern"
+    board_url: "https://workday.wd5.myworkdayjobs.com/Workday"
+
+  - type: workday
+    name: "Zoom"
+    url: "https://zoom.wd5.myworkdayjobs.com/wday/cxs/zoom/Zoom/jobs"
+    search_text: "intern"
+    board_url: "https://zoom.wd5.myworkdayjobs.com/Zoom"
+
+  - type: workday
+    name: "Palo Alto Networks"
+    url: "https://paloaltonetworks.wd5.myworkdayjobs.com/wday/cxs/paloaltonetworks/panwexternalcareers/jobs"
+    search_text: "intern"
+    board_url: "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers"
+
+  - type: workday
+    name: "CrowdStrike"
+    url: "https://crowdstrike.wd5.myworkdayjobs.com/wday/cxs/crowdstrike/crowdstrikecareers/jobs"
+    search_text: "intern"
+    board_url: "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers"
+
+  - type: workday
+    name: "Arrowstreet"
+    url: "https://arrowstreetcapital.wd5.myworkdayjobs.com/wday/cxs/arrowstreetcapital/Arrowstreet/jobs"
+    search_text: "intern"
+    board_url: "https://arrowstreetcapital.wd5.myworkdayjobs.com/Arrowstreet"
+
+  - type: workday
+    name: "PayPal (incl. Venmo)"
+    url: "https://paypal.wd1.myworkdayjobs.com/wday/cxs/paypal/jobs/jobs"
+    search_text: "intern"
+    board_url: "https://paypal.wd1.myworkdayjobs.com/jobs"
+
+  - type: workday
+    name: "Mastercard"
+    url: "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
+    search_text: "intern"
+    board_url: "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+
+  - type: workday
+    name: "Global Payments"
+    url: "https://tsys.wd1.myworkdayjobs.com/wday/cxs/tsys/TSYS/jobs"
+    search_text: "intern"
+    board_url: "https://tsys.wd1.myworkdayjobs.com/TSYS"
+
+  - type: workday
+    name: "FIS"
+    url: "https://fis.wd5.myworkdayjobs.com/wday/cxs/fis/SearchJobs/jobs"
+    search_text: "intern"
+    board_url: "https://fis.wd5.myworkdayjobs.com/SearchJobs"
+
+  - type: workday
+    name: "Citi"
+    url: "https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs"
+    search_text: "intern"
+    board_url: "https://citi.wd5.myworkdayjobs.com/2"
+
+  - type: workday
+    name: "Bank of America"
+    url: "https://ghr.wd1.myworkdayjobs.com/wday/cxs/ghr/lateral-us/jobs"
+    search_text: "intern"
+    board_url: "https://ghr.wd1.myworkdayjobs.com/lateral-us"
+
+  - type: workday
+    name: "Wells Fargo"
+    url: "https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/WellsFargoJobs/jobs"
+    search_text: "intern"
+    board_url: "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs"
+
+  - type: workday
+    name: "Barclays"
+    url: "https://barclays.wd3.myworkdayjobs.com/wday/cxs/barclays/External_Career_Site_Barclays/jobs"
+    search_text: "intern"
+    board_url: "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays"
+
+  - type: workday
+    name: "State Street"
+    url: "https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs"
+    search_text: "intern"
+    board_url: "https://statestreet.wd1.myworkdayjobs.com/Global"
+
+  - type: workday
+    name: "Northern Trust"
+    url: "https://ntrs.wd1.myworkdayjobs.com/wday/cxs/ntrs/northerntrust/jobs"
+    search_text: "intern"
+    board_url: "https://ntrs.wd1.myworkdayjobs.com/northerntrust"
+
+  - type: workday
+    name: "BlackRock"
+    url: "https://blackrock.wd1.myworkdayjobs.com/wday/cxs/blackrock/BlackRock_Professional/jobs"
+    search_text: "intern"
+    board_url: "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional"
+
+  - type: workday
+    name: "Fidelity"
+    url: "https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs"
+    search_text: "intern"
+    board_url: "https://fmr.wd1.myworkdayjobs.com/FidelityCareers"
+
+  - type: workday
+    name: "T. Rowe Price"
+    url: "https://troweprice.wd5.myworkdayjobs.com/wday/cxs/troweprice/TRowePrice/jobs"
+    search_text: "intern"
+    board_url: "https://troweprice.wd5.myworkdayjobs.com/TRowePrice"
+
+  - type: workday
+    name: "Nuveen"
+    url: "https://tiaa.wd1.myworkdayjobs.com/wday/cxs/tiaa/Search/jobs"
+    search_text: "intern"
+    board_url: "https://tiaa.wd1.myworkdayjobs.com/Search"
+
+  # --- Oracle Cloud HCM ---
+  - type: oracle_hcm
+    name: "Oracle"
+    url: "https://eeho.fa.us2.oraclecloud.com"
+    site_number: "CX_45001"
+    board_url: "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/jobs"
+
+  - type: oracle_hcm
+    name: "Texas Instruments"
+    url: "https://edbz.fa.us2.oraclecloud.com"
+    site_number: "CX"
+    board_url: "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs"
+
+  - type: oracle_hcm
+    name: "Fortinet"
+    url: "https://edel.fa.us2.oraclecloud.com"
+    site_number: "CX_2001"
+    board_url: "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs"
+
+  - type: oracle_hcm
+    name: "JPMorgan Chase"
+    url: "https://jpmc.fa.oraclecloud.com"
+    site_number: "CX_1001"
+    board_url: "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+
+  - type: oracle_hcm
+    name: "BNY"
+    url: "https://eofe.fa.us2.oraclecloud.com"
+    site_number: "CX_1001"
+    board_url: "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs"
+
+  # --- Eightfold ---
+  - type: eightfold
+    name: "Netflix"
+    url: "https://explore.jobs.netflix.net"
+    domain: "netflix.com"
+    board_url: "https://explore.jobs.netflix.net/careers?query=intern"
+
+  - type: eightfold
+    name: "Millennium"
+    url: "https://mlp.eightfold.ai"
+    domain: "mlp.com"
+    board_url: "https://mlp.eightfold.ai/careers?query=intern"
+
+  # --- Radancy ---
+  - type: radancy_jobs
+    name: "Intuit"
+    url: "https://jobs.intuit.com/search-jobs/intern"
+    board_url: "https://jobs.intuit.com/search-jobs/intern"
+
+  - type: radancy_jobs
+    name: "Charles Schwab"
+    url: "https://www.schwabjobs.com/search-jobs/intern"
+    board_url: "https://www.schwabjobs.com/search-jobs/intern"
+
+  # --- SmartRecruiters ---
+  - type: smartrecruiters
+    name: "Canva"
+    company: "canva"
+    board_url: "https://www.lifeatcanva.com/en/jobs/"
+
+  # --- Not added (no public job feed the bot can read; Simplify's list covers many):
+  # Microsoft, Qualcomm (block automated requests); IBM, Dell, Akamai, Shopify;
+  # AMD, Atlassian, DocuSign, SIG (iCIMS); ServiceNow (Avature); Citadel,
+  # Citadel Securities, Two Sigma, D. E. Shaw, Renaissance, Peak6, Wolverine,
+  # Radix; American Express, Discover, Marqeta, Fiserv; Goldman Sachs,
+  # Morgan Stanley, Deutsche Bank, UBS, Vanguard. Splunk is part of Cisco and
+  # HashiCorp part of IBM.
+
   # --- Not added: Microsoft's careers site remains JS-rendered with no
   # API found yet — ask if you want it investigated the same way these
   # 4 were.

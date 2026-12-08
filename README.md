@@ -53,6 +53,9 @@ Each entry under `sources:` has a `type`, a `name` (shown in alerts), a `url`, a
 | `wp_job_manager` | WordPress "WP Job Manager" boards (AJAX endpoint, or its RSS feed if `feed_url` is set, e.g. `https://site/?feed=job_feed&posts_per_page=100`, for sites that block datacenter IPs on the AJAX endpoint) | `feed_url` |
 | `apple_jobs` | jobs.apple.com search results (US internships only) | `max_results` |
 | `radancy_jobs` | Radancy/TalentBrew career sites such as capitalonecareers.com (US internships only) | |
+| `oracle_hcm` | Oracle Cloud HCM career sites (Oracle, JPMorgan, TI, BNY, Fortinet); `url` is the site host | `site_number`, `search_text`, `max_results` |
+| `eightfold` | Eightfold career sites (Netflix, Millennium); `url` is the site host | `domain`, `search_text`, `max_results` |
+| `smartrecruiters` | SmartRecruiters public postings API | `company` |
 | `webpage` | Any server-rendered page; alerts when its text changes | `selector` (CSS, optional) |
 
 Any source also accepts `require_text`: only new postings whose line contains that text alert (e.g. `require_text: "🔥"` on the SimplifyJobs list keeps only its FAANG+ companies; `↳` rows inherit the company's 🔥).

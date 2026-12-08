@@ -1103,6 +1103,103 @@ class Alerter:
                 html = await resp.text()
         return lines
 
+    async def _fetch_oracle_hcm_lines(self, session: aiohttp.ClientSession, source: dict) -> list[str]:
+        """Oracle Cloud HCM "Candidate Experience" sites (Oracle, JPMorgan, TI,
+        BNY, Fortinet...). `url` is the site's host, e.g.
+        https://jpmc.fa.oraclecloud.com, and `site_number` its siteNumber
+        (CX_1001...). The keyword search is fuzzy and returns thousands of
+        rows, so results are sorted newest first and read up to `max_results`
+        (default 600); new postings always land at the top."""
+        host = source["url"].rstrip("/")
+        site = source["site_number"]
+        keyword = source.get("search_text", "intern")
+        lines: list[str] = []
+        offset, limit = 0, 200
+        while offset < source.get("max_results", 600):
+            api = (
+                f"{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+                f"?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber={site},"
+                f"keyword={keyword},limit={limit},offset={offset},sortBy=POSTING_DATES_DESC"
+            )
+            async with session.get(api, headers={"Accept": "application/json"}) as resp:
+                resp.raise_for_status()
+                items = (await resp.json(content_type=None)).get("items") or [{}]
+            reqs = items[0].get("requisitionList") or []
+            for req in reqs:
+                title = req.get("Title", "")
+                if not _is_internship_title(title):
+                    continue
+                if req.get("PrimaryLocationCountry") != "US" and not _is_us_location(req.get("PrimaryLocation", "")):
+                    continue
+                link = f"{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{req.get('Id', '')}"
+                line = _format_role(source["name"], title, link)
+                if line not in lines:
+                    lines.append(line)
+            if len(reqs) < limit:
+                break
+            offset += limit
+        return lines
+
+    async def _fetch_eightfold_lines(self, session: aiohttp.ClientSession, source: dict) -> list[str]:
+        """Eightfold-powered career sites (Netflix, Millennium...). `url` is the
+        site's host, e.g. https://explore.jobs.netflix.net, and `domain` the
+        company domain Eightfold keys the board on (netflix.com). Pages of 10
+        until `max_results` (default 200) or the end of the results."""
+        host = source["url"].rstrip("/")
+        lines: list[str] = []
+        start = 0
+        while start < source.get("max_results", 200):
+            api = (
+                f"{host}/api/apply/v2/jobs?domain={source['domain']}"
+                f"&query={source.get('search_text', 'intern')}&start={start}&num=10"
+            )
+            async with session.get(api, headers={"Accept": "application/json"}) as resp:
+                resp.raise_for_status()
+                data = await resp.json(content_type=None)
+            positions = data.get("positions") or []
+            for pos in positions:
+                title = pos.get("name", "")
+                if not _is_internship_title(title):
+                    continue
+                locations = pos.get("locations") or [pos.get("location", "")]
+                if not any(_is_us_location(loc) for loc in locations):
+                    continue
+                link = pos.get("canonicalPositionUrl") or f"{host}/careers/job/{pos.get('id', '')}"
+                line = _format_role(source["name"], title, link)
+                if line not in lines:
+                    lines.append(line)
+            start += 10
+            if not positions or start >= (data.get("count") or 0):
+                break
+        return lines
+
+    async def _fetch_smartrecruiters_lines(self, session: aiohttp.ClientSession, source: dict) -> list[str]:
+        """SmartRecruiters public postings API (Canva...). `company` is the
+        SmartRecruiters company id from jobs.smartrecruiters.com/<company>."""
+        company_id = source["company"]
+        lines: list[str] = []
+        offset = 0
+        while True:
+            api = (
+                f"https://api.smartrecruiters.com/v1/companies/{company_id}/postings"
+                f"?q={source.get('search_text', 'intern')}&limit=100&offset={offset}"
+            )
+            async with session.get(api) as resp:
+                resp.raise_for_status()
+                data = await resp.json(content_type=None)
+            postings = data.get("content") or []
+            for post in postings:
+                title = post.get("name", "")
+                loc = post.get("location") or {}
+                where = ", ".join(x for x in (loc.get("city"), loc.get("region"), loc.get("country")) if x)
+                if not _is_internship_title(title) or not (loc.get("country") == "us" or _is_us_location(where)):
+                    continue
+                lines.append(_format_role(source["name"], title, f"https://jobs.smartrecruiters.com/{company_id}/{post.get('id', '')}"))
+            offset += 100
+            if not postings or offset >= (data.get("totalFound") or 0):
+                break
+        return lines
+
     async def _fetch_webpage_lines(
         self, session: aiohttp.ClientSession, source: dict
     ) -> list[str]:
@@ -1692,6 +1789,12 @@ class Alerter:
             current_lines = await self._fetch_ats_lines(session, source)
         elif source_type == "wp_job_manager":
             current_lines = await self._fetch_wp_job_manager_lines(session, source)
+        elif source_type == "oracle_hcm":
+            current_lines = await self._fetch_oracle_hcm_lines(session, source)
+        elif source_type == "eightfold":
+            current_lines = await self._fetch_eightfold_lines(session, source)
+        elif source_type == "smartrecruiters":
+            current_lines = await self._fetch_smartrecruiters_lines(session, source)
         elif source_type == "google_jobs":
             current_lines = await self._fetch_google_jobs_lines(session, source)
         elif source_type == "linkedin_jobs":
@@ -1713,6 +1816,15 @@ class Alerter:
             raise ValueError(f"unknown source type {source_type!r} for {name!r}")
 
         previous_lines = self.state.get(name)
+
+        if not current_lines and previous_lines:
+            # A source that had postings and now returns none almost always
+            # means the fetch quietly failed (Meta's page sometimes never
+            # fires its job-search request). Saving the empty list would make
+            # every posting look "new" on the next good fetch and re-send them
+            # all, so keep the last good snapshot and wait for the next poll.
+            logger.warning("%r returned no postings (had %d); keeping the last snapshot", name, len(previous_lines))
+            return
 
         if previous_lines is None:
             # First time seeing this source — snapshot silently, don't alert

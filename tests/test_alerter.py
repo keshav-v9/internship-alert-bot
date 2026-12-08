@@ -92,6 +92,33 @@ def test_require_text_alerts_only_on_matching_new_lines(tmp_path):
     assert "Bar — Intern" in state  # every line is still remembered
 
 
+def test_empty_fetch_keeps_snapshot_and_does_not_realert(tmp_path):
+    body = {"text": "<p>one</p><p>two</p>"}
+
+    async def handler(request):
+        return web.Response(text=body["text"], content_type="text/html")
+
+    async def run():
+        runner, url = await serve(handler)
+        alerts = []
+
+        async def on_update(name, lines):
+            alerts.append((name, lines))
+
+        a = make_alerter(tmp_path, [{"type": "webpage", "name": "S", "url": url}], on_update)
+        await a.poll_once()
+        body["text"] = ""  # a failed scrape: nothing came back
+        await a.poll_once()
+        body["text"] = "<p>one</p><p>two</p><p>three</p>"
+        await a.poll_once()
+        await runner.cleanup()
+        return alerts, a.state["S"]
+
+    alerts, state = asyncio.run(run())
+    assert alerts == [("S", ["three"])]  # not "one", "two" again
+    assert state == ["one", "two", "three"]
+
+
 def test_state_only_written_when_content_changes(tmp_path):
     async def handler(request):
         return web.Response(text="<p>same</p>", content_type="text/html")

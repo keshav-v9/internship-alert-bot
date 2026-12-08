@@ -6,6 +6,7 @@ import logging
 import os
 import signal
 import smtplib
+import socket
 from email.message import EmailMessage
 
 import certifi
@@ -318,6 +319,19 @@ async def on_ready():
     )
     _alerter_task = asyncio.create_task(alerter.run())
     _alerter_task.add_done_callback(_on_alerter_task_done)
+
+    # One DM per process start (reconnects return early above), so you know
+    # the bot came up after a deploy or reboot. Sent after polling starts so
+    # a failed DM can never keep the bot from running.
+    active = sum(1 for s in config["sources"] if s.get("enabled", True))
+    try:
+        await user.send(embed=discord.Embed(
+            title="Bot started",
+            description=f"Running on `{socket.gethostname()}`, watching {active} sources.",
+            color=discord.Color.green(),
+        ))
+    except discord.HTTPException:
+        logger.exception("could not send the startup message")
 
 
 if __name__ == "__main__":
