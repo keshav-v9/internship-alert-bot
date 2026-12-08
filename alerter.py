@@ -1817,6 +1817,18 @@ class Alerter:
 
         previous_lines = self.state.get(name)
 
+        if source_type in _BROWSER_SOURCE_TYPES:
+            # Browser scrapers return nothing when the page fails to load its
+            # results, so for them an empty result is never real data: don't
+            # save it, and don't treat an empty snapshot saved before this
+            # check existed as a baseline (the next good load would otherwise
+            # look like every posting is new).
+            if not current_lines:
+                logger.warning("%r returned no postings; treating it as a failed fetch", name)
+                return
+            if previous_lines == []:
+                previous_lines = None
+
         if not current_lines and previous_lines:
             # A source that had postings and now returns none almost always
             # means the fetch quietly failed (Meta's page sometimes never

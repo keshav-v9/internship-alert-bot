@@ -119,6 +119,34 @@ def test_empty_fetch_keeps_snapshot_and_does_not_realert(tmp_path):
     assert state == ["one", "two", "three"]
 
 
+def test_browser_source_empty_fetch_is_never_a_baseline(tmp_path):
+    # Meta's page sometimes never loads its results; the scraper then returns [].
+    results = [[], ["a", "b"], ["a", "b", "c"]]
+    alerts = []
+
+    async def on_update(name, lines):
+        alerts.append((name, lines))
+
+    async def run():
+        a = make_alerter(tmp_path, [], on_update)
+        a.state = {"Meta": []}  # an empty baseline saved by an older version
+
+        async def fake_fetch(browser, source):
+            return results.pop(0)
+
+        a._fetch_meta_jobs_lines = fake_fetch
+        src = {"type": "meta_jobs", "name": "Meta", "url": "x"}
+        async with aiohttp.ClientSession() as session:
+            await a._check_source(session, src, browser=object())  # failed load: ignored
+            assert a.state["Meta"] == []
+            await a._check_source(session, src, browser=object())  # first good load: silent
+            await a._check_source(session, src, browser=object())  # real new posting
+        return a.state["Meta"]
+
+    assert asyncio.run(run()) == ["a", "b", "c"]
+    assert alerts == [("Meta", ["c"])]
+
+
 def test_state_only_written_when_content_changes(tmp_path):
     async def handler(request):
         return web.Response(text="<p>same</p>", content_type="text/html")
