@@ -1725,6 +1725,12 @@ class Alerter:
             # rather than an O(n) scan of previous_lines per line.
             previous_set = set(previous_lines)
             new_lines = [line for line in current_lines if line not in previous_set]
+            # Optional per-source filter, e.g. require_text: "🔥" keeps only
+            # SimplifyJobs' FAANG+ rows. Applied to alerts only — state still
+            # stores every line, so a row that later gains the marker shows
+            # up as a changed (new) line and alerts then.
+            if new_lines and source.get("require_text"):
+                new_lines = [line for line in new_lines if source["require_text"] in line]
             if new_lines and source.get("max_age_hours"):
                 new_lines = await self._drop_stale(session, new_lines, source["max_age_hours"])
             if new_lines:

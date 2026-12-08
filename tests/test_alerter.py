@@ -64,6 +64,34 @@ def test_first_snapshot_is_silent_then_only_new_lines_alert(tmp_path):
     assert asyncio.run(run()) == [("S", ["three"])]
 
 
+def test_require_text_alerts_only_on_matching_new_lines(tmp_path):
+    body = {"text": "<p>🔥 Google — Intern</p><p>Acme — Intern</p>"}
+
+    async def handler(request):
+        return web.Response(text=body["text"], content_type="text/html")
+
+    async def run():
+        runner, url = await serve(handler)
+        alerts = []
+
+        async def on_update(name, lines):
+            alerts.append((name, lines))
+
+        src = {"type": "webpage", "name": "S", "url": url, "require_text": "🔥"}
+        a = make_alerter(tmp_path, [src], on_update)
+        await a.poll_once()
+        body["text"] += "<p>🔥 Meta — Intern</p><p>Foo — Intern</p>"
+        await a.poll_once()
+        body["text"] += "<p>Bar — Intern</p>"
+        await a.poll_once()  # only a non-matching line is new: no alert
+        await runner.cleanup()
+        return alerts, a.state["S"]
+
+    alerts, state = asyncio.run(run())
+    assert alerts == [("S", ["🔥 Meta — Intern"])]
+    assert "Bar — Intern" in state  # every line is still remembered
+
+
 def test_state_only_written_when_content_changes(tmp_path):
     async def handler(request):
         return web.Response(text="<p>same</p>", content_type="text/html")

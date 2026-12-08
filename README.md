@@ -55,6 +55,8 @@ Each entry under `sources:` has a `type`, a `name` (shown in alerts), a `url`, a
 | `radancy_jobs` | Radancy/TalentBrew career sites such as capitalonecareers.com (US internships only) | |
 | `webpage` | Any server-rendered page; alerts when its text changes | `selector` (CSS, optional) |
 
+Any source also accepts `require_text`: only new postings whose line contains that text alert (e.g. `require_text: "🔥"` on the SimplifyJobs list keeps only its FAANG+ companies; `↳` rows inherit the company's 🔥).
+
 `github_repo` sources also accept `max_age_hours`: for Jobright-style lists, each new row's own page is checked and only postings published within that many hours alert (the list's own date column is not reliable).
 
 To watch a new company, copy an existing entry of the right type, change `name`, `url` and `board_url`, and restart the bot.

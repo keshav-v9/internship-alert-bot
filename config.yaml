@@ -19,9 +19,11 @@ sources:
     owner: SimplifyJobs
     repo: Summer2027-Internships
     board_url: "https://github.com/SimplifyJobs/Summer2027-Internships"
+    require_text: "🔥"  # only alert on Simplify's FAANG+ (🔥) companies
 
   - type: github_repo
     name: "Jobright SWE Internships"
+    enabled: false  # turned off: no Jobright alerts
     owner: jobright-ai
     repo: 2026-Software-Engineer-Internship
     board_url: "https://github.com/jobright-ai/2026-Software-Engineer-Internship"
@@ -195,6 +197,11 @@ sources:
     # real browser — see _fetch_tesla_jobs_lines's docstring in alerter.py.
     # Left enabled in case that ever changes; check bot.log for the
     # "tesla_jobs: still blocked" warning to confirm current status.
+
+  - type: wp_job_manager
+    name: "UIUC Research Park"
+    url: "https://researchpark.illinois.edu/wp-admin/admin-ajax.php"
+    board_url: "https://researchpark.illinois.edu/work-here/careers/"
 
   # --- Not added: Microsoft's careers site remains JS-rendered with no
   # API found yet — ask if you want it investigated the same way these
