@@ -65,6 +65,8 @@ with open("config.yaml") as f:
 # polling/diffing one. A source with no board_url configured just gets a
 # non-clickable title (see format_alerts).
 SOURCE_BOARD_URLS = {s["name"]: s.get("board_url") for s in config["sources"]}
+# Most postings listed in one alert; the rest are summarised as "…and N more".
+MAX_ALERT_LINES = config.get("max_alert_lines", 5)
 
 # Discord embed descriptions cap at 4096 chars; leave headroom for the
 # "- " bullet prefixes and a safety margin.
@@ -175,7 +177,13 @@ def format_alerts(source_name: str, new_lines: list[str]) -> list[discord.Embed]
     an embed title clickable — there's no separate "link" field). Every
     embed in a multi-part alert gets the same link, not just the first.
     """
-    chunks = _chunk_lines(new_lines)
+    # Show at most MAX_ALERT_LINES postings (sources list newest first where
+    # they can); the title keeps the real count and links to the full board.
+    shown = new_lines[:MAX_ALERT_LINES]
+    if len(new_lines) > len(shown):
+        more = len(new_lines) - len(shown)
+        shown = shown + [f"…and {more} more (click the title for the full list)"]
+    chunks = _chunk_lines(shown)
     total = len(chunks)
     board_url = SOURCE_BOARD_URLS.get(source_name)
     embeds = []

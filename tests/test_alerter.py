@@ -147,6 +147,34 @@ def test_browser_source_empty_fetch_is_never_a_baseline(tmp_path):
     assert alerts == [("Meta", ["c"])]
 
 
+def test_postings_that_flicker_out_and_back_do_not_realert(tmp_path):
+    # Meta sometimes returns only part of its list; the rest then reappear.
+    results = [["a", "b", "c"], ["a"], ["a", "b", "c", "d"]]
+    alerts = []
+
+    async def on_update(name, lines):
+        alerts.append((name, lines))
+
+    async def run():
+        a = make_alerter(tmp_path, [], on_update)
+
+        async def fake_fetch(browser, source):
+            return results.pop(0)
+
+        a._fetch_meta_jobs_lines = fake_fetch
+        src = {"type": "meta_jobs", "name": "Meta", "url": "x"}
+        async with aiohttp.ClientSession() as session:
+            for _ in range(3):
+                await a._check_source(session, src, browser=object())
+        return a
+
+    a = asyncio.run(run())
+    assert alerts == [("Meta", ["d"])]  # b and c came back: not re-sent
+    assert "Meta" not in a.state.get("\x00recently_gone", {})  # nothing is gone now
+    reloaded = make_alerter(tmp_path, [])
+    assert reloaded.state["Meta"] == ["a", "b", "c", "d"]
+
+
 def test_state_only_written_when_content_changes(tmp_path):
     async def handler(request):
         return web.Response(text="<p>same</p>", content_type="text/html")

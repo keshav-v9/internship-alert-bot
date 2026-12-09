@@ -39,6 +39,11 @@ OnUpdate = Callable[[str, list[str]], Awaitable[None]]
 # permanently between polls (wasteful — see poll_once).
 _BROWSER_SOURCE_TYPES = {"meta_jobs", "snowflake_jobs", "uber_jobs", "tesla_jobs"}
 
+# state.json key holding, per source, lines that recently left its list and
+# when ({source: {line: unix_time}}), so they don't re-alert if they return.
+_GONE_KEY = "\x00recently_gone"
+_GONE_TTL_SECONDS = 30 * 24 * 3600
+
 _BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -549,6 +554,9 @@ def _extract_meta_jobs(graphql_data: dict, company: str) -> list[str]:
     sign-in-flow URL).
     """
     jobs = graphql_data.get("data", {}).get("job_search_with_featured_jobs_v2", {}).get("all_jobs", [])
+    # Newest first: Meta's job IDs increase over time, so alerts lead with the
+    # most recent postings.
+    jobs = sorted(jobs, key=lambda j: int(j["id"]) if str(j.get("id", "")).isdigit() else 0, reverse=True)
     lines = []
     for job in jobs:
         title = job.get("title", "")
@@ -1848,7 +1856,10 @@ class Alerter:
             # while using a set for O(1) "have I seen this before" lookups
             # rather than an O(n) scan of previous_lines per line.
             previous_set = set(previous_lines)
-            new_lines = [line for line in current_lines if line not in previous_set]
+            # A posting that dropped out of a partial result and came back is
+            # not new: skip anything that left the list in the last 30 days.
+            gone = self.state.get(_GONE_KEY, {}).get(name, {})
+            new_lines = [line for line in current_lines if line not in previous_set and line not in gone]
             # Optional per-source filter, e.g. require_text: "🔥" keeps only
             # SimplifyJobs' FAANG+ rows. Applied to alerts only — state still
             # stores every line, so a row that later gains the marker shows
@@ -1863,8 +1874,30 @@ class Alerter:
                 await self.on_update(name, new_lines)
 
         if previous_lines != current_lines:
+            if previous_lines:
+                self._remember_gone(name, previous_lines, current_lines)
             self.state[name] = current_lines
             self._save_state()
+
+    def _remember_gone(self, name: str, previous_lines: list[str], current_lines: list[str]) -> None:
+        """Record when lines left `name`'s list (and forget ones that came
+        back or left more than _GONE_TTL_SECONDS ago), so a posting that
+        flickers out of a partial fetch doesn't alert again on return."""
+        now = time.time()
+        current_set = set(current_lines)
+        all_gone = self.state.setdefault(_GONE_KEY, {})
+        gone = {
+            line: ts
+            for line, ts in all_gone.get(name, {}).items()
+            if line not in current_set and now - ts < _GONE_TTL_SECONDS
+        }
+        for line in previous_lines:
+            if line not in current_set:
+                gone.setdefault(line, now)
+        if gone:
+            all_gone[name] = gone
+        else:
+            all_gone.pop(name, None)
 
     async def poll_once(self) -> None:
         """Check every configured source exactly once, in order, using one

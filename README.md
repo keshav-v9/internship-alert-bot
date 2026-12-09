@@ -41,6 +41,7 @@ Global settings:
 | `peak_start_hour` / `peak_end_hour` | Peak window in the machine's local time (end hour is exclusive). |
 | `state_path` | Where seen listings are stored. |
 | `max_concurrency` | Sources fetched at once (default 8). |
+| `max_alert_lines` | Most postings listed in one Discord alert; the rest are summarised as "…and N more" (default 5). |
 
 Each entry under `sources:` has a `type`, a `name` (shown in alerts), a `url`, an optional `board_url` (makes the alert title a link) and optional `enabled: false` to skip it.
 
